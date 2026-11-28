@@ -19,11 +19,18 @@ from .tool_induction import ToolMemory
 from .grounded_semantics import SemanticMemory, RecordedMeasurements, generate_probes
 from ._sally_vendor.cognition.metacognition import CapabilityMeasure, SelfModel
 from ._sally_vendor.digest import DigestRecord
+from .inventive import InventiveMemory
+from .representation_growth import RepresentationMemory
+from .structural import StructuralMemory, data as structural_data
+from .structural_probes import propose as structural_propose
+from .mirror import inspect_architecture
+from .grid_portfolio import solve as grid_portfolio
+from .reframe import analyze as reframe_route
 
 
 class ResearchWorkspace:
     def __init__(self, transport=None, workspace=None):
-        self.general=General();self.learner=Learner();self.research=Research(transport,workspace);self.events=[];self.pair_skills={};self.pair_reports=[];self.pair_challenges=[];self.programs=ProgramMemory();self.tools_memory=ToolMemory();self.semantics=SemanticMemory()
+        self.general=General();self.learner=Learner();self.research=Research(transport,workspace);self.events=[];self.pair_skills={};self.pair_reports=[];self.pair_challenges=[];self.programs=ProgramMemory();self.tools_memory=ToolMemory();self.semantics=SemanticMemory();self.inventive=InventiveMemory();self.representations=RepresentationMemory();self.structures=StructuralMemory(self.representations)
 
     def self_model(self):
         model=SelfModel(); groups={}
@@ -35,13 +42,23 @@ class ResearchWorkspace:
     def execute(self,request):
         req=json.loads(canonical(request));a=dict(req);cmd=a.pop('command')
         if cmd=='self_model':return self.self_model()
-        if cmd=='tools':return {'local_documents_enabled':self.research.local is not None,'tools':[{'name':'general','accepts':'retained controlled reasoning tasks'},{'name':'explore','accepts':'finite labelled examples and measurement pools'},{'name':'pair_inquire','accepts':'signed pair observations; native scalar/word/predicate candidates'},{'name':'program_inquire','accepts':'fixed arity 1–4 integer tuples and measured outputs; expressions, loops and learned calls'},{'name':'program_revise','accepts':'previous program key, fresh observations, pool and audit; finite wrapper synthesis'},{'name':'grid_relational','accepts':'grid examples and unlabelled inputs; learned coordinate-feature rules'},{'name':'grid_induce','accepts':'grid train pairs and unlabelled inputs'},{'name':'tool_inquire','accepts':'integer observations and explicitly authorized numerical standard-library modules'},{'name':'semantic_inquire','accepts':'observed object states, opaque two- to four-token actions and measurements'},{'name':'semantic_transfer','accepts':'fresh transition observations for role/field analogy with acquired lexemes'},{'name':'semantic_plan','accepts':'partial object-state objective and learned action models'},{'name':'semantic_probes','accepts':'observed transitions; proposes new unlabeled interventions'},{'name':'route','accepts':'transition graph and goal'},{'name':'research','accepts':'subject and information need, read-only public HTTPS'}],'arbitrary_host_execution':False,'automatic_typed_dispatch':'task'}
+        if cmd=='architecture_mirror':return inspect_architecture(self)
+        if cmd=='structural_probes':return structural_propose(a.pop('train'),self.structures.library(),**a)
+        if cmd=='structural_predict':return {'value':self.structures.predict(a['key'],a['input']),'claim':'bounded structural extrapolation, not verified on this input'}
+        if cmd=='structural_inventory':return {'models':json.loads(canonical(self.structures.models)),'available_productions':sorted(k for k,v in self.structures.library().items() if v is not None),'claim':'finite learned structural and flat productions'}
+        if cmd=='representation_predict':return {'value':self.representations.predict(a['key'],a['input']),'claim':'bounded extrapolation, not verified on this input'}
+        if cmd=='representation_inventory':return {'models':json.loads(canonical(self.representations.models)),'claim':'evidence-gated executable representations, not unrestricted invention'}
+        if cmd=='invent_plan':return self.inventive.plan(**a)
+        if cmd=='invent_predict':return {**self.inventive.detail(a['key'],a['input']),'claim':'bounded extrapolation, not verified on this input'}
+        if cmd=='tools':return {'local_documents_enabled':self.research.local is not None,'tools':[{'name':'general','accepts':'retained controlled reasoning tasks'},{'name':'explore','accepts':'finite labelled examples and measurement pools'},{'name':'pair_inquire','accepts':'signed pair observations; native scalar/word/predicate candidates'},{'name':'program_inquire','accepts':'fixed arity 1–4 integer tuples and measured outputs; expressions, loops and learned calls'},{'name':'program_revise','accepts':'previous program key, fresh observations, pool and audit; finite wrapper synthesis'},{'name':'grid_relational','accepts':'grid examples and unlabelled inputs; learned coordinate-feature rules'},{'name':'grid_induce','accepts':'grid train pairs and unlabelled inputs'},{'name':'tool_inquire','accepts':'integer observations and explicitly authorized numerical standard-library modules'},{'name':'semantic_inquire','accepts':'observed object states, opaque two- to four-token actions and measurements'},{'name':'semantic_transfer','accepts':'fresh transition observations for role/field analogy with acquired lexemes'},{'name':'semantic_plan','accepts':'partial object-state objective and learned action models'},{'name':'semantic_probes','accepts':'observed transitions; proposes new unlabeled interventions'},{'name':'route','accepts':'transition graph and goal'},{'name':'research','accepts':'subject and information need, read-only public HTTPS'}],'arbitrary_host_execution':False,'automatic_typed_dispatch':'task','inventive_commands':['invent_inquire','invent_revise','invent_predict','invent_challenge','invent_plan','architecture_mirror','grid_portfolio','route_reframe','representation_inquire','representation_predict','representation_challenge','representation_inventory','structural_inquire','structural_predict','structural_challenge','structural_inventory','structural_probes']}
         if cmd=='semantic_probes':return {'inputs':generate_probes(**a)}
         if cmd=='semantic_predict':return {'value':self.semantics.predict(**a),'claim':'model prediction, not an actual intervention'}
         if cmd=='semantic_plan':return self.semantics.plan(**a)
         if cmd=='research':return self.research.investigate(**a)
         if cmd=='task':return self.task(a)
+        if cmd=='route_reframe':return reframe_route(**a)
         if cmd=='route':return route(**a)
+        if cmd=='grid_portfolio':return grid_portfolio(**a)
         if cmd=='grid_induce':return grid_solve(**a)
         if cmd=='grid_relational':return grid_relational(**a)
         if cmd=='tool_predict':return {'value':self.tools_memory.predict(a['key'],a['input']),'tool_assisted':True,'claim':'experimental extrapolation; not independently verified on this input'}
@@ -51,7 +68,17 @@ class ResearchWorkspace:
         if cmd=='general':return self.general.execute(a['request'])
         if cmd=='resolve':return self.resolve(**a)
         if len(self.events)>=2048:raise ValueError('research journal capacity')
-        if cmd in ('semantic_inquire','semantic_transfer'):
+        if cmd=='structural_inquire':result=self.structures.learn(**a)
+        elif cmd=='structural_challenge':result=self.structures.challenge(a['key'],a['input'],a['observed'])
+        elif cmd=='representation_inquire':result=self.representations.learn(**a)
+        elif cmd=='representation_challenge':
+            result=self.representations.challenge(a['key'],a['input'],a['observed'])
+            withdrawn=self.structures.invalidate_external(result['withdrawn'])
+            if withdrawn:result['structural_withdrawn']=withdrawn
+        elif cmd=='invent_inquire':result=self.inventive.learn(**a)
+        elif cmd=='invent_revise':result=self.inventive.revise(**a)
+        elif cmd=='invent_challenge':result=self.inventive.challenge(a['key'],a['input'],a['observed'])
+        elif cmd in ('semantic_inquire','semantic_transfer'):
             train=a.pop('train');pool=RecordedMeasurements(a.pop('pool'));audit=RecordedMeasurements(a.pop('audit'))
             result=(self.semantics.learn if cmd=='semantic_inquire' else self.semantics.transfer)(train,pool,audit,**a)
         elif cmd=='semantic_challenge':result=self.semantics.challenge(**a)
@@ -59,7 +86,8 @@ class ResearchWorkspace:
             train=a.pop('train');pool=Measurements(a.pop('pool'))
             if 'audit_sources' in a:
                 if 'audit' in a:raise ValueError('choose one audit protocol')
-                audit=AuditConsensus(a.pop('audit_sources'),policy=a.pop('audit_policy','majority'))
+                roots=a.pop('provenance',None)
+                audit=AuditConsensus(a.pop('audit_sources'),policy=a.pop('audit_policy','independent_unanimous' if roots is not None else 'majority'),provenance=roots)
             else:audit=Measurements(a.pop('audit'))
             result=self.learner.fit(train,pool,audit,**a)
             if isinstance(audit,AuditConsensus):result['audit_source_votes']=audit.log
@@ -67,7 +95,8 @@ class ResearchWorkspace:
             train=a.pop('train');pool=Measurements(a.pop('pool'));key=a.pop('key')
             if 'audit_sources' in a:
                 if 'audit' in a:raise ValueError('choose one audit protocol')
-                audit=AuditConsensus(a.pop('audit_sources'),policy=a.pop('audit_policy','majority'))
+                roots=a.pop('provenance',None)
+                audit=AuditConsensus(a.pop('audit_sources'),policy=a.pop('audit_policy','independent_unanimous' if roots is not None else 'majority'),provenance=roots)
             else:audit=Measurements(a.pop('audit'))
             if cmd=='program_revise':result=revise(self.programs,a.pop('base_key'),key,train,pool,audit,**a)
             else:result=(self.programs if cmd=='program_inquire' else self.tools_memory).learn(key,train,pool,audit,**a)
@@ -95,10 +124,29 @@ class ResearchWorkspace:
         if 'command' in goal:raise ValueError('nested command not accepted')
         if {'start','goal'}<=set(goal) and 'edges' not in goal and isinstance(goal['start'],dict):return {'chosen':'semantic_plan','result':self.execute({'command':'semantic_plan',**goal})}
         if 'train' in goal:
+            if goal['train'] and 'provenance' in goal and 'audit_sources' in goal:
+                request=dict(goal);request.setdefault('key',hash_of(goal)[:24])
+                x,y=goal['train'][0]
+                if 'domain' not in request:
+                    # Detect variable-length or nested tree observations, without
+                    # replacing the historical fixed-width flat path.
+                    try:
+                        trees=[(structural_data(u),structural_data(v)) for u,v in goal['train']]
+                        widths={(len(u) if type(u) is tuple else None,len(v) if type(v) is tuple else None) for u,v in trees}
+                        nested=any(type(z) is tuple for u,v in trees for value in (u,v) if type(value) is tuple for z in value)
+                        structured=nested or len(widths)>1 or any(type(u) is not tuple for u,v in trees)
+                    except ValueError:structured=False
+                    if structured:return {'chosen':'structural_inquire','result':self.execute({'command':'structural_inquire',**request})}
+                if 'domain' not in request and isinstance(x,(list,tuple)) and isinstance(y,(list,tuple)) and x and y and all(type(v) in (int,str) for v in list(x)+list(y)):
+                    return {'chosen':'representation_inquire','result':self.execute({'command':'representation_inquire',**request})}
+                request.setdefault('domain','grounded' if isinstance(x[0],dict) else 'integer')
+                return {'chosen':'invent_inquire','result':self.execute({'command':'invent_inquire',**request})}
             rows=goal['train']
             if not rows:raise ValueError('empty task')
             if isinstance(rows[0][0],(list,tuple)) and len(rows[0][0])==2 and isinstance(rows[0][0][0],dict):return {'chosen':'semantic_inquire','result':self.execute({'command':'semantic_inquire',**goal})}
             if 'inputs' in goal:
+                if len(rows)>=2 and len(rows)<=10 and 'representation' not in goal:
+                    return {'chosen':'grid_portfolio','result':self.execute({'command':'grid_portfolio',**goal})}
                 return {'chosen':'grid_induce','result':self.execute({'command':'grid_induce',**goal})}
             arity=len(rows[0][0]) if isinstance(rows[0][0],(tuple,list)) else 0
             fixed=not goal.get('grammar') and 1<=arity<=4 and all(isinstance(x,(tuple,list)) and len(x)==arity and all(type(v) is int for v in x) and type(y) is int for x,y in rows)
@@ -158,7 +206,7 @@ class ResearchWorkspace:
     def save(self,path):
         # The deterministic learning journal is replayed on load. Web snapshots
         # are evidence records, not replay-certified observations or live network.
-        p={'version':4,'general_events':self.general.events,'general_fingerprint':self.general.fingerprint(),'events':self.events,'learning_fingerprint':hash_of({'library':self.learner.library,'history':self.learner.history,'pair_reports':self.pair_reports,'pair_challenges':self.pair_challenges,'program_skills':self.programs.skills,'program_history':self.programs.history,'tool_skills':self.tools_memory.skills,'tool_history':self.tools_memory.history,'semantic_models':self.semantics.models,'semantic_history':self.semantics.history,'semantic_dependencies':self.semantics.dependencies}),'web_records':self.research.records}
+        p={'version':7,'general_events':self.general.events,'general_fingerprint':self.general.fingerprint(),'events':self.events,'learning_fingerprint':hash_of({'library':self.learner.library,'history':self.learner.history,'pair_reports':self.pair_reports,'pair_challenges':self.pair_challenges,'program_skills':self.programs.skills,'program_history':self.programs.history,'tool_skills':self.tools_memory.skills,'tool_history':self.tools_memory.history,'semantic_models':self.semantics.models,'semantic_history':self.semantics.history,'semantic_dependencies':self.semantics.dependencies,'inventive_skills':self.inventive.skills,'inventive_history':self.inventive.history,'representation_models':self.representations.models,'representation_history':self.representations.history,'structural_models':self.structures.models,'structural_history':self.structures.history}),'web_records':self.research.records}
         blob=canonical({'payload':p,'sha256':hash_of(p)})
         if len(blob)>60_000_000:raise ValueError('checkpoint size')
         path=Path(path);fd,tmp=tempfile.mkstemp(dir=path.parent,prefix='.ix-research-')
@@ -173,7 +221,7 @@ class ResearchWorkspace:
         with open(path,'rb') as f:blob=f.read(60_000_001)
         if len(blob)>60_000_000:raise ValueError('checkpoint size')
         o=json.loads(blob);p=o['payload']
-        if p['version'] not in (1,2,3,4) or hash_of(p)!=o['sha256'] or len(p['events'])>2048:raise ValueError('checkpoint integrity')
+        if p['version'] not in (1,2,3,4,5,6,7) or hash_of(p)!=o['sha256'] or len(p['events'])>2048:raise ValueError('checkpoint integrity')
         m=cls(transport,workspace)
         for e in p['general_events']:m.general.execute(e)
         if m.general.fingerprint()!=p['general_fingerprint']:raise ValueError('retained workspace replay mismatch')
@@ -182,6 +230,9 @@ class ResearchWorkspace:
         if p['version']>=2:fingerprint.update(program_skills=m.programs.skills,program_history=m.programs.history)
         if p['version']>=3:fingerprint.update(tool_skills=m.tools_memory.skills,tool_history=m.tools_memory.history)
         if p['version']>=4:fingerprint.update(semantic_models=m.semantics.models,semantic_history=m.semantics.history,semantic_dependencies=m.semantics.dependencies)
+        if p['version']>=5:fingerprint.update(inventive_skills=m.inventive.skills,inventive_history=m.inventive.history)
+        if p['version']>=6:fingerprint.update(representation_models=m.representations.models,representation_history=m.representations.history)
+        if p['version']>=7:fingerprint.update(structural_models=m.structures.models,structural_history=m.structures.history)
         if hash_of(fingerprint)!=p['learning_fingerprint']:raise ValueError('exploration replay mismatch')
         m.research.records=p['web_records']
         # Recalled results are visibly historical and never re-fetched silently.

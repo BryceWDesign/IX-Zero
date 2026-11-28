@@ -62,6 +62,7 @@ Unified workspace commands (arguments are JSON; see docs/UNIFIED.md):
   ucstart [action,width,modulus]  start independent coupled epoch
   ucobserve [facts,vector,action,outcome_facts,outcome_vector]  learn joint effects
   ucaudit [facts,vector,action,outcome_facts,outcome_vector]  validate joint effects
+  ucquery [[facts,vector,action],...]  propose informative coupled input
   uremember [transitions]         remember measured contiguous procedure
   urecover [action]              new contextual epoch for quarantined symbolic schema
   upredict [facts,vector,action]  audit-gated joint prediction (vector or null)
@@ -341,6 +342,7 @@ class Session:
             x=json.loads(raw)
             if cmd in ('uobserve','uaudit','ubind'):result=m.apply(cmd[1:],*x)
             elif cmd=='ujaudit':result=m.apply('joint_audit',*x)
+            elif cmd=='ucquery':result=m.coupled_query(x)
             elif cmd in ('ucstart','ucobserve','ucaudit'):result=m.apply('coupled_'+cmd[2:],*x)
             elif cmd in ('usstart','usobserve','usaudit'):result=m.apply('scalar_'+cmd[2:],*x)
             elif cmd in ('uspredict','usask'):
@@ -390,7 +392,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--state',default='ix-zero-state.json'); a=parser.parse_args()
     try: s=Session(a.state)
     except (ValueError,OSError,KeyError,TypeError) as e: parser.exit(2,f'Checkpoint refused: {e}\n')
-    print('IX-Zero 5.0.0 | local experimental learner | type help')
+    print('IX-Zero 6.0.0 | local experimental learner | type help')
     while True:
         try:
             line=input('You > ')

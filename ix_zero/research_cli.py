@@ -1,4 +1,4 @@
-"""JSON-lines interface for the v5 experimental research workspace."""
+"""JSON-lines interface for the experimental research workspace."""
 import argparse
 import json
 import sys

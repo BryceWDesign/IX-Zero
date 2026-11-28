@@ -101,6 +101,48 @@ class CoupledEpisode:
         if len(outputs)!=1:return None
         out=next(iter(outputs))
         return out if len(out[0])<=64 else None
+    def inquiry(self,candidates):
+        """Disagreement first, then unexplored role-relative relational regimes.
+
+        All candidates are unlabeled. Syntactic votes are deduplicated by
+        predicted signatures. A lack of disagreement is not proof of truth:
+        seek structurally novel contexts even if all known models agree.
+        No measurement is applied automatically, and audits stay frozen.
+        """
+        if not isinstance(candidates,(list,tuple)) or len(candidates)>256:raise ValueError('candidate budget')
+        if self.blocked or not self.training:return None
+        self._fit();truncated=any(truncated for _,truncated in self.models.values())
+        used={r[:3] for r in self.training+[r for r,_ in self.audits]}
+        observed=[(localize(s,a,True),v) for s,v,a in used]
+        known=set(observed);pts=[];contexts=[];unique=set()
+        for s,v,a in candidates:
+            point=(state(s),self.space.check(v),command(a));c=(localize(point[0],point[2],True),point[1])
+            if point not in used and c not in known and c not in unique:
+                unique.add(c);pts.append(point);contexts.append(c)
+        if not pts:return None
+        signatures=set()
+        if not truncated:
+            for kind,(trees,_) in self.models.items():
+                for tree in trees:
+                    outputs=[]
+                    for (s,v,a),(ctx,_) in zip(pts,contexts):
+                        e,y=leaf(tree,ctx,v)
+                        if kind=='delta':y=tuple((x+d)%self.space.modulus for x,d in zip(v,y))
+                        outputs.append((apply_effect(s,a,e),y))
+                    signatures.add(tuple(outputs))
+        from collections import Counter
+        def disagreement(i):
+            c=Counter(sig[i] for sig in signatures);return len(signatures)**2-sum(n*n for n in c.values())
+        def profile(v):return tuple((v[i]>v[j])-(v[i]<v[j]) for i,j in combinations(range(len(v)),2))
+        def novelty(i):
+            ctx,v=contexts[i];local=[w for c,w in observed if c==ctx];same=[w for w in local if profile(w)==profile(v)]
+            # Existing pair-comparison features define the profile; labels
+            # never determine novelty. New contexts and under-sampled order
+            # regimes are preferred, then unseen coordinate values/distance.
+            return (int(not local),int(not same),-len(same),sum(all(w[j]!=x for w in local) for j,x in enumerate(v)),min((len(ctx^c)+sum(x!=y for x,y in zip(v,w)) for c,w in observed),default=0))
+        i=max(range(len(pts)),key=lambda j:(disagreement(j),novelty(j)));s,v,a=pts[i];d=disagreement(i)
+        return {'before':sorted(s),'vector':v,'action':a,'disagreement':d,'distinct_signatures':len(signatures),'novelty':novelty(i),'strategy':'disagreement' if d else 'novelty','search_truncated':truncated,'kind':'fresh_epoch_required' if self.audits else 'observe'}
+
     def audit(self,*row):
         row=self.normalize(*row)
         if self.blocked:raise ValueError('coupled epoch blocked; begin fresh epoch')

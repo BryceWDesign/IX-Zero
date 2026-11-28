@@ -181,6 +181,19 @@ class UnifiedMind:
         score,s,a=max(rank,key=lambda r:(r[0],r[1],r[2]))
         m=self.world.models.get(schema(a));return dict(before=s,action=a,score=score,strategy=chosen,kind='audit' if m and m.audits else 'observe_or_independent_audit')
 
+    def coupled_query(self,candidates):
+        """Native active inquiry for joint state/vector inputs, not an audit."""
+        if not isinstance(candidates,(tuple,list)) or len(candidates)>256:raise ValueError('candidate budget')
+        grouped={}
+        for s,v,a in candidates:
+            a=command(a);k=schema(a)
+            if k in self.coupled:
+                point=(state(s),self.coupled[k].space.check(v),a)
+                if any(point==r[:3] for old in self.coupled_history.get(k,[]) for r in old.training+[r for r,_ in old.audits]):continue
+                grouped.setdefault(k,[]).append(point)
+        proposals=[r for k,pts in grouped.items() if (r:=self.coupled[k].inquiry(pts)) is not None]
+        return max(proposals,key=lambda r:(r['disagreement']/max(1,r['distinct_signatures']**2),r['novelty'],repr(r))) if proposals else None
+
     def generate_goal(self,current,actions):
         """Actual Sally open-goal search over a graph learned by both engines.
 
@@ -249,7 +262,10 @@ class UnifiedMind:
         return (marker,inferred.inferred_node)
 
     def advance(self,current,actions,candidates=(),goal=None,source=None):
-        actions=catalog(actions);q=self.query(candidates)
+        actions=catalog(actions)
+        if not isinstance(candidates,(tuple,list)) or len(candidates)>256:raise ValueError('candidate budget')
+        if any(not isinstance(c,(tuple,list)) or len(c) not in (2,3) for c in candidates):raise ValueError('candidate shape')
+        q=self.coupled_query([c for c in candidates if len(c)==3]) or self.query([c for c in candidates if len(c)==2])
         coupled_recovery={schema(a) for a in actions if schema(a) in self.coupled and self.coupled[schema(a)].blocked}
         facts=dict(has_goal=goal is not None,has_query=q is not None,has_recovery=bool(coupled_recovery) or any(self.world.models.get(schema(a)) is not None and self.world.models[schema(a)].quarantined for a in actions),has_move=any((y:=self.predict(current,a)) is not None and y!=current for a in actions))
         src=files('ix_zero').joinpath('policies','unified.ix').read_text(encoding='utf-8') if source is None else source

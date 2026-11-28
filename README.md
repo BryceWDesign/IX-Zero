@@ -2,9 +2,61 @@
 
 Experimental continual neural-symbolic cognitive architecture integrating executable skill acquisition, adaptive inquiry, controlled-language reasoning, source-scoped evidence, exact mathematics and finite program induction.
 
-**Version 5.0.0 grounded research candidate** | Python 3.11+ | Source-available, noncommercial evaluation | No mandatory third-party runtime dependencies (optional browser extra)
+**Version 6.0.0 — structural representation and inventive cognition research** | Python 3.11+ | Source-available, noncommercial evaluation | No mandatory third-party runtime dependencies (optional browser extra)
 
 IX-Zero investigates how a neural-symbolic learner can acquire executable knowledge from observations, reuse that knowledge across tasks, recognize the limits of its current evidence, and request more informative experiments. The implementation operates over bounded, evaluator-defined domains. It is not demonstrated artificial general intelligence (AGI), a general-purpose language model, or a production decision system.
+
+## Structural representation and generated inquiry (6.0.0)
+
+Native executable structural synthesis now learns variable-length and nested numerical/symbolic data transformations, constructs recursive subproblems, investigates alternate structural alignments, and retains validated programs as reusable productions. Previously acquired flat tuple programs are translated into metered structural terms and can be applied inside higher-order operations. A native experiment proposer generates new hypothetical inputs and requests observations without knowing their outcomes. Evidence-gated promotion, dependency withdrawal, deterministic checkpoints and previous cognitive pathways are preserved.
+
+| Authored diagnostic (12 seeds) | Correct / wrong / abstained |
+|---|---:|
+| Nested mapping, flat-search control | 0 / 0 / 384 |
+| Nested mapping, recursive decomposition | 384 / 0 / 0 |
+| Nested mapping, prior learned production reuse | 384 / 0 / 0 |
+| Flat-to-structural bridge enabled | 384 / 0 / 0 |
+| Flat-to-structural bridge disabled | 0 / 0 / 384 |
+| Alternate alignment / reversed mapping | 384 / 0 / 0 |
+| Symbolic grouping (including new symbols) | 384 / 0 / 0 |
+| Prefix scan | 0 / 0 / 384 |
+| Generated-probe absolute-value task | 288 / 0 / 0 |
+| Generated-probe zero-filter task | 0 / 0 / 288 |
+
+The new experiments are authored and finite, not independent AGI benchmarks. Equal target candidate-attempt caps do not equalize actual computation; reused source learning and guided probe selection have additional costs. Simulated audit observers do not establish real source independence. A three-query follow-up did not resolve zero-filter failures. The representation language remains authored and bounded. No unrestricted representation invention, architecture-level self-rewriting, general human-level reasoning or AGI is claimed.
+
+See [structural research and protocol](docs/RESEARCH_V6_STRUCTURAL.md), [release verification](docs/RELEASE_VALIDATION.md), [raw evidence](results/v6_structural/) and the [30-objective research ledger](docs/RESEARCH_V6.md). Local verification: 402 unit tests and the executable workflow commands passed on Linux/Python 3.13; GitHub's hosted Windows/Ubuntu matrix is not yet executed. Version-specific component licensing remains 6.0.0. The earlier results below describe their historical mechanisms and are retained, not independent current benchmark scores.
+
+## Self-extending representation research (6.0.0 continuation)
+
+The new native mixed symbolic/numeric learner constructs joint conditional programs, selects informative observations, and converts validated programs into callable productions for subsequent synthesis. It searches argument bindings rather than receiving the reference binding. The existing solver pathways remain available. Representation memory is journaled, replayable and withdrawn transitively after contradictory evidence.
+
+| Authored diagnostic | Correct / wrong / abstained |
+|---|---:|
+| Prior coupled replay, one observation | 57 / 7 / 320 |
+| New joint learner, one active observation | 104 / 24 / 256 |
+| New joint learner, eight active observations | 256 / 16 / 112 |
+| New joint learner, eight seeded-random observations | 173 / 35 / 176 |
+| Threshold and reset, modulus 7 | 576 / 0 / 0 |
+| New composed target, with acquired conditional program | 512 / 0 / 0 |
+| Same target, without acquired conditional program | 0 / 0 / 512 |
+
+The gate cases are known development replay, not blind benchmark evidence. Eight observations are more labels than the previous one-query experiment; old/new compute is not matched. Source learning costs extra in the reuse experiment. Other families are authored diagnostics, not external AGI tests. The learner still uses an authored, finite typed computational substrate; it does not demonstrate unrestricted representation invention, arbitrary semantic comprehension or general intelligence. Audit source independence is only declared, not established. See [methods, boundaries and results](docs/RESEARCH_V6_REPRESENTATION_GROWTH.md) and [raw evidence](results/v6_growth/). The version and component licensing remain 6.0.0. Earlier representation-growth local verification: 386 unit tests and 37 executable workflow commands passed; hosted GitHub CI remains unrun. The previous inventive candidate findings below are historical, not superseded or deleted.
+
+## Inventive 6.0.0 research: alternative representations, reuse and evidence
+
+The new native shared synthesis path searches expression and iterative-program representations, reuses learned numeric macros in grounded actions, requests informative observations, revises bounded programs after fresh evidence, and withdraws dependent skills on contradiction. Coupled inquiry adds novelty-based probes when hypotheses agree. A read-only architectural mirror, training-only grid portfolio and finite-graph assumption reframing complement the retained v5 architecture.
+
+| Authored diagnostic | Primary | Confirmation |
+|---|---:|---:|
+| Cross-mechanism macro transfer | 288/288 | 264/288 |
+| Iterative synthesis with fallback | 528/576 | 576/576 |
+| Signed-program revision, eligible runs | 264/264 | 288/288 |
+| Coupled active inquiry | 41/192 | 16/192 |
+
+Macro-disabled transfer and loop-disabled iterative controls abstained throughout. The coupled primary campaign still produced seven wrong predictions. Strict declared-provenance audit rejected several corrupted-label cases, but correlated corruption with falsely distinct roots still promoted an incorrect program (24 wrong held-out predictions per campaign). The external 50-task ARC run was blocked, and no new external score is claimed. Authored schemas, finite search grammars, synthetic observations, differing computation costs and related task families constrain these findings. Neither broad transfer nor AGI nor full donor parity is established.
+
+Earlier candidate local verification: 378 unit tests and 36 workflow commands passed on Linux/Python 3.13.5. Original evidence preserved. See [v6 research and 30-objective ledger](docs/RESEARCH_V6.md), [release verification](docs/RELEASE_VALIDATION.md) and [raw evidence](results/v6/). The component licensing addendum now identifies v6.0.0; its narrow grant remains conditional on authorized publication by the rights holder. No other license terms are broadened. The following v5 material is historical.
 
 ## Grounded 5.0.0 research: learn action semantics, inquire and transfer
 
@@ -22,7 +74,7 @@ New executable mechanisms learn role-relative action rules from changes in obser
 
 All action families and object schemas are authored; word order, identifiers, role-relative expressions and mappings are inferred. Transfer tasks are structurally analogous by design. Candidate/query caps and realized compute/labels are not equivalent across all controls. The unsupported multiplication action remains 0/768 (abstained). Two repaired ARC tasks were previously exposed training tasks; the only public evaluation task remains unsolved. The three newly selected training tasks yield the same single success for both the prior object and relational solvers. This small diagnostic is not an official or representative ARC score. Full native donor integration, general semantic representation invention, open-ended architecture improvement, successful live web research, general Windows desktop competence, DreamCoder/PushGP comparisons and independent third-party verification remain open.
 
-See [grounded research methods, reproduction and complete gap ledger](docs/RESEARCH_V5_GROUNDED.md), [raw evidence](results/v5_grounded/) and [release verification](docs/RELEASE_VALIDATION.md). The original v5 continuation and all previous evidence remain below for historical context.
+See [grounded research methods, reproduction and complete gap ledger](docs/RESEARCH_V5_GROUNDED.md), [raw evidence](results/v5_grounded/) and [v5 release verification](docs/RELEASE_VALIDATION_V5_GROUNDED.md). The original v5 continuation and all previous evidence remain below for historical context.
 
 ## Expanded 5.0.0 research: iterative programs, revision and tool learning
 
