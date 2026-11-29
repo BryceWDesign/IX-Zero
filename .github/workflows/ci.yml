@@ -17,7 +17,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m ix_zero.experiment --trials 2 --out .ixzero-ci-campaign.json
       - run: python -m ix_zero.validation --trials 2 --out .ixzero-ci-validation.json
-      - run: python -m ix_zero.challenges
+      - run: python -m ix_zero.challenges --out .ixzero-ci-challenges.json
       - run: python -m ix_zero.discovery_experiment --trials 2
       - run: python -m ix_zero.discovery_experiment --strict --seed 200 --trials 2
       - run: python -m ix_zero.discovery_planning --trials 2

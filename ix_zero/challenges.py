@@ -1,4 +1,5 @@
 """Out-of-family, shift, and planning stress tests. Independent teacher execution."""
+import argparse
 import json
 import random
 from pathlib import Path
@@ -42,7 +43,10 @@ def run(seed):
     return {'seed':seed,'unstructured_raw':raw,'unstructured_gated':gated,'unstructured_blocked':unknown.blocked,'old_fit':old_fit,'old_blocked_after_observed_shift':old.blocked,'old_program_removed_from_new_library':not m.library(),'fresh_fit':fresh_fit,'fresh_exhaustive_correct':sum(fresh.predict(x)==teacher(q,x,s.modulus) for x in states),'fresh_total':len(states),'plans':plans}
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', default='results/challenges.json')
+    args = parser.parse_args()
     rows=[run(s) for s in range(871,883)]
     summary={'trials':len(rows),'unstructured_raw_correct':sum(r['unstructured_raw']['correct'] for r in rows),'unstructured_raw_wrong':sum(r['unstructured_raw']['wrong'] for r in rows),'unstructured_gated_wrong':sum(p is not None and p!=y for r in rows for x,p,y in r['unstructured_gated']),'unstructured_gated_abstentions':sum(p is None for r in rows for x,p,y in r['unstructured_gated']),'old_fit':sum(r['old_fit'] for r in rows),'shift_blocked':sum(r['old_blocked_after_observed_shift'] for r in rows),'fresh_fit':sum(r['fresh_fit'] for r in rows),'fresh_exhaustive_correct':sum(r['fresh_exhaustive_correct'] for r in rows),'fresh_total':sum(r['fresh_total'] for r in rows),'plans_attempted':sum(len(r['plans']) for r in rows),'plans_successful':sum(p['success'] for r in rows for p in r['plans'])}
-    Path('results/challenges.json').write_text(json.dumps({'summary':summary,'rows':rows},indent=2)+'\n'); print(json.dumps(summary,indent=2))
+    Path(args.out).write_text(json.dumps({'summary':summary,'rows':rows},indent=2)+'\n'); print(json.dumps(summary,indent=2))
 if __name__=='__main__': main()
