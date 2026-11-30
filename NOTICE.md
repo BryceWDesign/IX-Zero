@@ -11,3 +11,7 @@ Copyright (c) 2026 Bryce Lovell. IX-Zero is source-available for noncommercial e
 ## Evidence and limitations
 
 The experimental results are developer-designed and locally executed. The distributed research evidence includes historical experiments, failures, abstentions and negative controls. Routine engineering transcripts are not part of the research dataset. See [results](results/README.md) for evidence scope and [release verification](docs/RELEASE_VALIDATION.md) for the current build checks. No independent AGI certification or production readiness is claimed.
+
+## External ARC corpus preserved in v7
+
+The original upstream ARC-AGI-1 tarball (`results/v7_external/reviewer/ARC-AGI-master-399030444e0a.tar.gz`) is distributed unchanged under its upstream Apache-2.0 license, commit `399030444e0ab0cc8b4e199870fb20b863846f34`. The license is reproduced alongside the evidence in `results/v7_external/ARC-AGI-LICENSE`. Reviewer provenance, logs and raw results are preserved unchanged. The reviewer execution was reproduced locally; neither is a formal independent audit. IX-Equilibrium was exercised from a separately supplied archive; its source is not included in this distribution.

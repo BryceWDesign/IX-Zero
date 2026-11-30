@@ -27,6 +27,12 @@ def worker():
     elif p['mode']=='relational':
         from .grid_relational import infer
         result=infer(p['train'],p['inputs'],budget=p['budget'])
+    elif p['mode']=='adaptive_portfolio':
+        from .adaptive_grid import solve
+        result=solve(p['train'],p['inputs'],budget=p['budget'])
+    elif p['mode']=='legacy_portfolio':
+        from .grid_portfolio import solve
+        result=solve(p['train'],p['inputs'],budget=p['budget'])
     else:raise ValueError('solver mode')
     print(json.dumps(result,allow_nan=False))
 

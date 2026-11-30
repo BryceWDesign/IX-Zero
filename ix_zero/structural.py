@@ -100,6 +100,21 @@ def evaluate(term,x,library,*,fuel=8192):
             return None if m is None or arg is None else go(m['term'],arg,None,depth+1)
         a=go(t[1],root,item,depth+1)
         if a is None:return None
+        if op in ('scan','history_scan'):
+            if type(a) is not tuple:return None
+            state=go(t[2],root,item,depth+1);out=[]
+            if state is None:return None
+            initial=state
+            lag=0 if op=='scan' else go(t[3],root,item,depth+1)
+            if type(lag) is not int or not 0<=lag<=64:return None
+            step=t[3] if op=='scan' else t[4]
+            for i,v in enumerate(a):
+                context=checked((state,v,i,*(a[i-j] if i>=j else initial for j in range(1,lag+1))))
+                if context is None:return None
+                state=go(step,context,None,depth+1)
+                if state is None:return None
+                out.append(state)
+            return checked(tuple(out))
         if op in ('map','filter','group','fold'):
             if type(a) is not tuple:return None
             out=[];groups={}
