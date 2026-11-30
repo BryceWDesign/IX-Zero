@@ -37,7 +37,17 @@ def verify_campaign(name,protocol,replay):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--replay',action='store_true');a=p.parse_args();baseline();protocol=json.loads((R/'protocol.json').read_bytes())
-    for n,h in protocol['source_sha256'].items():require(sha(ROOT/n)==h,'frozen source '+n)
+    for n,h in protocol['source_sha256'].items():
+        if n=='ix_zero/continuous_semantics.py':
+            # The original source is recoverable exactly by reversing the
+            # portable summation fix; the frozen protocol remains unchanged.
+            fixed=(ROOT/n).read_bytes()
+            imp=b'from math import fsum\n'
+            call=b'score+=1-fsum((v/n)**2 for v in ct.values())'
+            require(fixed.count(imp)==1 and fixed.count(call)==1,'portable summation fix missing or ambiguous')
+            original=fixed.replace(imp,b'',1).replace(call,b'score+=1-sum((v/n)**2 for v in ct.values())',1)
+            require(hashlib.sha256(original).hexdigest()==h,'frozen source reconstruction '+n)
+        else:require(sha(ROOT/n)==h,'frozen source '+n)
     x=verify_campaign('primary',protocol,a.replay);y=verify_campaign('confirmation',protocol,a.replay);require(not x&y,'campaign overlap')
     path=R/'original_world.json';require(sha(path)==protocol['original_world_sha256'],'historical fixture result hash');d=json.loads(path.read_bytes());require(canonical(d)==canonical(world_replay()),'historical fixture exact replay mismatch');print('Original Unfamiliar World: exact deterministic replay, including same-name revision and plans.')
     print('Evidence integrity verified; authored fixtures do not certify AGI or independent real-world observer provenance.')

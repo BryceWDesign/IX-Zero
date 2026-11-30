@@ -11,6 +11,7 @@ from copy import deepcopy
 from fractions import Fraction
 from itertools import combinations_with_replacement, product, permutations
 import random
+from math import fsum
 from . import grounded_semantics as gs
 from .adaptive import Authority, digest
 
@@ -291,7 +292,7 @@ class Investigation:
                     score=0.0
                     for sigs in scored.values():
                         if not sigs:continue
-                        ct=Counter(s[j] for s in sigs);n=len(sigs);score+=1-sum((v/n)**2 for v in ct.values())
+                        ct=Counter(s[j] for s in sigs);n=len(sigs);score+=1-fsum((v/n)**2 for v in ct.values())
                     v=features(probes[j]);novel=min(sum(a!=b for a,b in zip(v,x)) for x in self.rows)
                     # Prioritize joint boundary probes on a predictable schedule.
                     return (novel,score) if step==0 or step%5==0 else (score,novel)
