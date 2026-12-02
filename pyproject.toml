@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ix-zero"
-version = "7.0.0"
-description = "Experimental continual neural-symbolic cognition with experimental cross-mechanism inquiry and evidence retrieval"
+version = "8.0.0"
+description = "Experimental continual neural-symbolic cognition with grounded interpretation and developmental inquiry"
 requires-python = ">=3.11"
 dependencies = []
 
@@ -22,6 +22,7 @@ ix-zero-browser = "ix_zero.browser_learning:main"
 ix-zero-adaptive = "ix_zero.adaptive_cli:main"
 ix-zero-grounding = "ix_zero.grounding_cli:main"
 ix-zero-continuous = "ix_zero.continuous_cli:main"
+ix-zero-development = "ix_zero.development_cli:main"
 
 [tool.setuptools]
 packages = ["ix_zero", "ix_zero._ix_vendor", "ix_zero._sally_vendor", "ix_zero._sally_vendor.cognition"]

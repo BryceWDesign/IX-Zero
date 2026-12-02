@@ -58,7 +58,12 @@ jobs:
       - run: python -m ix_zero.representation_growth_experiment --mode transfer --seed 87 --trials 2 --check
       - run: python -m ix_zero.structural_experiment --mode smoke --seed 681000 --trials 1 --check
       - run: python -m ix_zero.structural_probes_experiment --seed 683000 --trials 1 --check
-      - run: python tools/verify_v7_evidence.py
-      - run: python tools/verify_grounding_evidence.py
-      - run: python tools/verify_continuous_evidence.py
+      - run: python tools/reconstruct_v7.py --verify
+      - run: python tools/verify_development_evidence.py --replay
+      - run: python tools/initiative_campaign.py --check
+      - run: python tools/verify_transfer_evidence.py --replay-initial --workers 2
+      - run: python tools/transfer_confirmation.py --check --workers 2
+      - run: python tools/conditional_campaign.py --check --workers 2
+      - run: python tools/reference_campaign.py --check
+      - run: python tools/reference_revision_campaign.py --check
       - run: python tools/verify_release.py

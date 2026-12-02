@@ -1,44 +1,62 @@
-# IX-Zero v7.0.0 — Continuous Grounded Cognition Research Candidate
+# IX-Zero v8.0.0 — Developmental Cognition Research Candidate
 
-Continual neural-symbolic research without pretrained models or external AI inference in the learner. IX-Zero synthesizes executable programs from observations, retains scoped knowledge, generates discriminating questions and investigates alternatives under explicit resource grants. The aim is general intelligence; the current implementation is experimental and does not demonstrate AGI. The grounding extension learns predictive state classes from opaque action/observation streams before planning, with no supplied hidden-state schema. Both the original and localized refinement mechanisms remain available. The continuous semantic interface adds component-level knowledge revision, learner-proposed monitoring, exact polynomial synthesis, bounded guarded repair and replayable investigation journals.
+Continual neural-symbolic research without pretrained models or external AI inference in the learner. IX-Zero investigates how an architecture can acquire knowledge, revise it, and eventually develop better ways of learning from experience. The present candidate adds bounded interpretation, cross-representation recovery, contingent planning and experimental acquisition-policy synthesis to the v7.0.0 architecture. The initiative extension additionally investigates objective clarification, alternatives beyond offered choices, self-directed model monitoring and triggered concept acquisition. The structural inquiry extension investigates acquired role-abstracted productions, transfer across input representations, bounded search allocation and verified repair. The conditional development extension adds bounded conditional synthesis, model-derived experimental questions, contextual interpretation and an experimental method-selection study. The reference-learning extension investigates selective acquisition of executable explanations, dependency closure, audited notebook construction and acquired edit priorities. It does not demonstrate AGI or completion of the full developmental research agenda.
 
-## Current results
+## New research findings
 
-| Research question | Executed finding | Limitation |
+| Investigation | Executed authored diagnostic | Limitation |
 |---|---|---|
-| Can broader structural search discover useful programs? | 1,872/2,496 held-out predictions correct, 624 abstentions, zero wrong across two authored campaigns. v6 structural search: 0/2,496, all abstained. | Targeted authored families; not a full v6-system comparison. v6 flat control matched v7 on two scalar families. |
-| Can it resume and retain validated components? | Native resumable episodes, signed scope-specific audit, partial retention, checkpoint replay, dependency withdrawal tested. | Host-defined trust roots do not prove honest or independent observations. |
-| Does it solve external reasoning problems? | v6 reviewer run reproduced exactly except runtime: 1/50 enumerator, 1/50 objects, 4/50 relational. | Public training sample, not an official ARC result. |
-| Does new grid strategy selection improve external accuracy? | Fresh 30-task evaluation sample: all four arms 0/30; all abstained. | No demonstrated external improvement; restricted vocabulary and selection remain open. |
-| Can it investigate an external environment? | Native generated query through IX-Equilibrium virtual adapter, 7/7 unpromoted predictions; single-root promotion refused. | Host-built translation, no physical actuation; not a full donor merge. |
-| Can it construct a world model before solving? | Original grounding: 29/32 equivalent finite-world models, 2,900/3,200 exact held-out trajectories, 300 abstentions, zero wrong. | Authored deterministic resettable environments; three horizon stops. |
-| Can it improve its investigative representation strategy? | Fresh paired comparison: localized refinement 20/20 equivalent models and 2,000/2,000 correct trajectories vs original 19/20 and 1,900/2,000, with 43,043 vs 84,453 experimental actions. | Matched host grants, not equal CPU cost; bounded authored comparison, not external generalization. |
-| Can learned behavioral concepts support language and action? | 1,856/1,856 lexical predicate predictions and 29/29 shortest goal plans achieved in worlds with promoted models. | 29 of 32 worlds entered this test; single-word labels and host-defined virtual goals, not free English. |
-| Can it revise the same grounded action instead of starting over? | Fresh authored campaigns: 1,104/1,440 correct, 336 abstentions, zero wrong after scheduled monitoring; 69 component identities retained across 24 revisions. | 30 finite structured worlds; host schedules monitoring and supplies measurements, no universal generalization. |
-| Does broader numerical and conditional representation help? | Same case/measurement grants: disabling polynomial search reduced correct predictions to 816/1,440; disabling guarded repair reduced them to 1,008/1,440. | Unequal compute; rare repair failed in one of three worlds; no external ARC improvement measured. |
-| Can it recover the original unfamiliar world? | Historical initial 144/144; after detecting hidden change 48 abstentions; same-name repair 48/48 with three retained components and both plans achieved. | 47/48 wrong before monitoring; known fixture, not independent generalization. |
-| Engineering regression | See current [release verification](docs/RELEASE_VALIDATION.md) and replay logs. | Hosted Windows/Linux matrix remains unverified for this candidate. |
+| Grounded instruction acquisition | 6/6 equivalent predictive world models; 288/288 unseen instruction/action trajectories correct after 15 learner-proposed demonstrations; passive control 288 abstentions. | Finite action-sequence lexicon, two authored phrase orders, resettable deterministic worlds, additional developmental observations. Not general language understanding. |
+| Cross-representation recovery | 192/192 exact held-out states across four nonlinear transition worlds (remainder and XOR); continuous-only arm 192 abstentions. | Both arms share the continuous development/audit; the bridge additionally uses structural search and a separate audit. Compute and audit costs are not matched. |
+| Contingent planning | 16/16 goal outcomes reached across eight authored worlds with an ambiguous start; no common open-loop plan within the same two-step horizon. | Same structural fixture with renamed symbols; deterministic model; not a general strategic benchmark. |
+| Acquired probe valuation | A constructed four-feature integer expression transferred to new finite inquiry spaces and identified all 192 targets. | Did not outperform the strongest simple cost-aware controls. Kept experimental and opt-in, not promoted as learning-method improvement. |
+| Out-of-family challenge | 128/128 abstentions across four challenge worlds; context-dependent language audit rejected; impossible contingent goal refused. | Division and nested operations remain unresolved at the tested grant. The intended corruption audit was not reached, so no corruption-resistance result is claimed. |
+| Objective-first initiative | 60 audited learned finite worlds; 38/38 reachable goals verified, including 27 with no successful offered choice; 22 correct bounded no-plan results, zero wrong proposals. | Project-authored deterministic simulations using the existing contingent planner. Menu-only control is not the prior full engine. |
+| Acquired structural productions | Fresh 16-task authored comparison: revised portfolio 240/384 correct, 144 abstentions, zero wrong, versus 192/384 for initial abstract reuse and 144/384 for exact reuse and no reuse. Ten independently in-code checked goal proposals; same-scope changed law repaired with 24/24 correct fresh predictions. | Acquired finite structural templates and authored search-allocation rule. Conditional, reordered-context and complex text-composition cases remain unresolved. No independent task design or universal learning-method superiority claimed. |
+| Conditional inference | Fresh 16-task comparison: previous portfolio 240/384 correct; conditional modes each 192/384 correct. Both conditional modes solve the two reordered-context tasks the prior arm misses. | Aggregate regression and negative transfer; opt-in only. |
+| Context-conditioned interpretation | 192/288 held-out instruction/action trajectories correct, 96 abstentions, zero wrong; constant-meaning control 288 abstentions. | Four identifiable finite worlds; two observationally aliased worlds unresolved; no general language claim. |
+| Model-derived experimental questions | Four-measurement context contrast confirmed; six-measurement changed-law contrast detected and reopened the model. | Authorized finite axes and pre-existing audited model; not independent domain selection or general causal discovery. |
+| Learning-method dispatch | Frozen rule 18/48 prospective validation outcomes correct; best fixed control 36/48. | Negative confirmation; learned dispatch not installed. |
+| Reference-guided acquisition | Expert-curated executable notes 384/384 correct; self-selected cost-first 240/384; unaided structural control 0/384. | Different available information; authored structured definitions, not ordinary prose. Acquired source preference did not beat fixed controls. |
+| Acquired reference repair | 384/384 correct with generic and acquired repair; acquired edit priority reduced prospective counted work 2,204 to 1,376. | Single-edit authored corruptions, training cost exceeds savings in this batch; new error types impose overhead. |
+
+See [structural inquiry and transfer](docs/TRANSFER_INQUIRY.md) for the initial negative-transfer result, fresh confirmation, source acquisition cost and remaining limitations. All new results are project-authored controlled diagnostics. Signatures in these fixtures use simulated roots derived from a common environment; they do not establish independent observer provenance. The full records, unsuccessful trials and frozen source identities are in [results/v8_development](results/v8_development/). See [conditional development](docs/CONDITIONAL_DEVELOPMENT.md) for the latest comparisons, including the negative method-selection result. See [developmental research and limitations](docs/DEVELOPMENTAL_COGNITION.md).
+
+## Architecture
+
+The developmental workspace connects the existing predictive-grounding, continuous semantic and adaptive structural workspaces with evidence-scoped interpretation and recovery. It can originate a discriminating linguistic experiment, transfer an unresolved role-relative component into structural search, synthesize a bounded conditional acquisition program, and plan under finite hidden-state ambiguity. It retains host-authorized measurement and scoped audit boundaries. It does not execute proposed external actions implicitly. A replayable journal records commands, measured responses and result identities. The [initiative extension](docs/INITIATIVE.md) distinguishes actual objectives from proposed methods, searches beyond an offered menu under hard constraints, selects monitoring trajectories, and originates demonstrations for unfamiliar tokens under host grants. The [structural inquiry extension](docs/TRANSFER_INQUIRY.md) uses the same journal and authority model to learn reusable productions, select observations, compare alternative goal inputs, and withdraw or repair contradicted laws.
+
+The [conditional development extension](docs/CONDITIONAL_DEVELOPMENT.md) adds opt-in inference, authorized contrast selection and audited contextual interpretation to the same workspace. Existing native interfaces remain available. The v7 architecture, experimental results, evidence verifiers and historical source inventories are preserved. The exact published v7 tree can be reconstructed with `python tools/reconstruct_v7.py --out ../IX-Zero-v7-restored`.
 
 ## Run
 
 Python 3.11+; no mandatory third-party runtime dependencies.
 
 ```sh
-python -m unittest discover -s tests -v
-python tools/verify_v7_evidence.py
-python tools/verify_grounding_evidence.py
-python tools/verify_continuous_evidence.py
-python tools/verify_release.py
-python -m ix_zero.adaptive_cli --help
-python -m ix_zero.grounding_cli --help
-python -m ix_zero.continuous_cli --help
+python -m ix_zero.development_cli --help
 python -m ix_zero.research_cli --help
+python -m ix_zero.continuous_cli --help
+python -m ix_zero.grounding_cli --help
+python -m unittest discover -s tests -v
+python tools/reconstruct_v7.py --verify
+python tools/verify_development_evidence.py --replay
+python tools/initiative_campaign.py --check
+python tools/verify_transfer_evidence.py --replay-initial
+python tools/transfer_confirmation.py --check
+python tools/conditional_campaign.py --check --workers 2
+python tools/reference_campaign.py --check
+python tools/reference_revision_campaign.py --check
+python tools/verify_release.py
 ```
 
-[Continuous semantic interface](docs/CONTINUOUS_SEMANTICS.md) • [Continuous revision research and limitations](docs/RESEARCH_V7_CONTINUOUS.md) • [Grounding interface and host protocol](docs/GROUNDING.md) • [Current grounding research and remaining goals](docs/RESEARCH_V7_GROUNDING.md) • [Adaptive interface](docs/ADAPTIVE.md) • [Earlier v7 research record](docs/RESEARCH_V7.md) • [Release verification](docs/RELEASE_VALIDATION.md) • [Evidence inventory](results/README.md)
+[Developmental workspace](docs/DEVELOPMENTAL_COGNITION.md) · [Continuous semantic interface](docs/CONTINUOUS_SEMANTICS.md) · [Predictive grounding](docs/GROUNDING.md) · [Adaptive interface](docs/ADAPTIVE.md) · [Historical v7 research](docs/RESEARCH_V7.md) · [Release checks](docs/RELEASE_VALIDATION.md) · [Evidence inventory](results/README.md)
 
-The prior v6 README is preserved byte-for-byte in [the baseline archive records](results/v7_baseline/README-v6.0.0.md), including the earlier architecture, historical results, commands and limitations. The pre-v7 research package, reviewer files, external corpus and fresh evaluation results are preserved in `results/`. The exact pre-grounding v7 manifest and original copies of updated files are also retained; use `python tools/reconstruct_pre_grounding.py --out ../IX-Zero-v7-pre-grounding` to reconstruct that exact historical source inventory for the frozen ARC runner.
+See [reference learning and revision](docs/REFERENCE_LEARNING.md) for the new journaled interface, exact replay, positive and negative results.
 
-## Rights and scope
+## Open research
 
-Source-available for noncommercial evaluation, not open source. See [LICENSE](LICENSE), [NOTICE](NOTICE.md) and [component licensing](LICENSE-COMPONENTS.md). No independent AGI certification, production readiness, autonomous architecture invention or unrestricted external execution is claimed.
+Unrestricted representation-class invention, reliable transfer of newly constructed learning methods, general language understanding, independent curriculum development, full cognitive cooperation, robust causal discovery, broad adversarial reasoning and autonomous real-world research remain unresolved. The added mechanisms expand bounded functionality, not demonstrated general intelligence. Existing external evaluation results remain weak; no new external benchmark improvement is claimed. Full generalization and developmental acceptance gates remain open.
+
+## Rights
+
+Source-available for noncommercial evaluation, not open source. See [LICENSE](LICENSE), [NOTICE](NOTICE.md) and [component licensing](LICENSE-COMPONENTS.md). No production readiness, independent AGI certification or unrestricted external execution is claimed.
