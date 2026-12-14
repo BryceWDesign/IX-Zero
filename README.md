@@ -1,8 +1,72 @@
-# IX-Zero v8.0.0 — Developmental Cognition Research Candidate
+# IX-Zero v9.0.0 — Developmental Cognition Research Release
 
-Continual neural-symbolic research without pretrained models or external AI inference in the learner. IX-Zero investigates how an architecture can acquire knowledge, revise it, and eventually develop better ways of learning from experience. The present candidate adds bounded interpretation, cross-representation recovery, contingent planning and experimental acquisition-policy synthesis to the v7.0.0 architecture. The initiative extension additionally investigates objective clarification, alternatives beyond offered choices, self-directed model monitoring and triggered concept acquisition. The structural inquiry extension investigates acquired role-abstracted productions, transfer across input representations, bounded search allocation and verified repair. The conditional development extension adds bounded conditional synthesis, model-derived experimental questions, contextual interpretation and an experimental method-selection study. The reference-learning extension investigates selective acquisition of executable explanations, dependency closure, audited notebook construction and acquired edit priorities. It does not demonstrate AGI or completion of the full developmental research agenda.
+IX-Zero investigates developmental cognition: acquiring evidence, constructing and revising representations, and testing whether learning methods can improve through experience. Version 9.0.0 adds an **opt-in finite-scope epistemic inquiry layer** to the preserved v8 runtime. It retains competing hypotheses, records explicit evidence-based refutations, separates calibrated observations from duplicated reports, reconstructs representations within a bounded native grammar, and preserves uncertainty during evidence replay and memory retrieval. No external pretrained models or AI inference are required.
 
-## New research findings
+### v9 research entry points
+
+```sh
+python -m ix_zero.development_v9 --trials 1 --check --out .ixzero-v9-ci.json
+python tools/verify_v9_evidence.py .ixzero-v9-ci.json
+python tools/reconstruct_v8.py --verify
+```
+
+The library API in `ix_zero.cognitive_v9` supports bounded host-granted observations, conditional forecasts, fresh audit, reconstruction, snapshot folding/replay, reference revalidation and local dependency invalidation. `ix_zero.development_v9` contains a synchronous development scheduler and a controlled experiment comparing investigative policies. The established native CLI and its promotion gates remain unchanged.
+
+See [v9 architecture and experiments](docs/COGNITIVE_DEVELOPMENT_V9.md), [research scope and checkpoint traceability](docs/V9_RESEARCH_SCOPE.md), [release verification](docs/RELEASE_VALIDATION.md), and [v9 raw evidence](results/v9_development/). Version 9 is a research candidate, not demonstrated AGI, autonomous cognitive mechanism invention, or deployment authority. Its finite grammar and calibration assumptions are explicit limitations.
+
+## Stage 1: reflective reconstruction (internal v9.0.0 handoff)
+
+The opt-in `ReflectiveInquiry` API adds deeper composition, a finite-scope behavioral-class ledger, explicit diagnosis of missing or disputed representations, fresh precommitted audits, and revalidated reference proposals. It does not replace the earlier learner or infer source authority. See [Stage 1 implementation, results and limits](docs/V9_STAGE1_REFLECTIVE_RECONSTRUCTION.md).
+
+```sh
+python -m ix_zero.reflective_experiment --trials 1 --check --out .ixzero-stage1.json
+python tools/verify_reflective_v9.py .ixzero-stage1.json
+```
+
+## Stage 2: functional embodiment and developmental inquiry (internal v9.0.0 handoff)
+
+The opt-in `EmbodimentInquiry` API discovers functional action/context dependencies in finite resettable simulated environments, preserves rival response models, predicts conditional intervention effects, tracks local access evidence, and tests developmental inquiry orders. A Stage 1 bridge receives actual observation receipts. The adaptive and transferred order heuristics did not outperform fresh joint inquiry; ownership, source authority and AGI are not established. See [Stage 2 implementation, evidence and limits](docs/V9_STAGE2_FUNCTIONAL_EMBODIMENT.md).
+
+```sh
+python -m ix_zero.embodiment_experiment --trials 1 --check --out .ixzero-stage2-ci.json
+python tools/verify_embodiment_v9.py .ixzero-stage2-ci.json
+```
+
+## Stage 3: evidence-driven cognitive organization (internal v9.0.0 handoff)
+
+The opt-in `OrganizedInquiry` API derives exact connected components of observed task constraints, merges and splits logical workers, compares source-local perspectives, and consolidates their evidence without voting. A Stage 2 adapter imports raw observation receipts under a matching host grant. Decomposition reduces counted inference work on matched traces; adaptive probe allocation offers only a marginal predictive gain over centralized inquiry. No general autonomous decomposition, learned specialization policy, source-trust inference or AGI is established. See [Stage 3 implementation and evidence](docs/V9_STAGE3_COGNITIVE_ORGANIZATION.md).
+
+```sh
+python -m ix_zero.organization_experiment --trials 1 --check --out .ixzero-stage3-ci.json
+python tools/verify_organization_v9.py .ixzero-stage3-ci.json
+python tools/verify_stage2_parent.py
+```
+
+## Stage 4: continual intellectual development (internal v9.0.0 handoff)
+
+The opt-in `EpisodicStore` API consolidates audited finite-scope inquiry snapshots, restores their rival/evidence ledgers, tracks actual reference-input dependencies, and quarantines affected memories after contradictory host measurements. Frozen probe experience can train bounded data-only scoring compositions, with held-family controls. Recalled candidates recover distinct-count predictions on relabeled inputs, but acquired inquiry formulas do not outperform the strongest fixed controls. Source trust, context identity and the primitive vocabulary remain host/author assumptions. See [Stage 4 implementation and evidence](docs/V9_STAGE4_CONTINUAL_DEVELOPMENT.md).
+
+```sh
+python -m ix_zero.continual_v9_experiment --trials 1 --check --out .ixzero-stage4-ci.json
+python tools/verify_continual_v9.py .ixzero-stage4-ci.json
+python tools/verify_stage3_parent.py
+```
+
+## Final five-stage engineering handoff: integrated developmental inquiry
+
+The opt-in `IntegratedInquiry` API connects functional embodiment, reflective expression reconstruction, exact constraint organization, and replay-verified episodic memory through actual host observation receipts. The joint readout retains the union of generated binary behavior classes across model languages, filters it by real direct and parity observations, and distinguishes conditional forecasts from evidence-only implications using an exhaustive finite countermodel diagnostic. No predicted value becomes an observation. The existing native runtime is preserved and remains the default.
+
+The final two-seed campaign (66 target episodes, 132 scored target requests per complete set of arms) exposes important negative results: each of three arms obtains 4 correct, 4 wrong and 36 withheld integrated forecasts. All 24 issued predictions have an explicit contrary binary model consistent with the acquired evidence. Recall and the learned scoring expression do not outperform the fixed controls here. The software is a bounded research implementation, not achieved AGI or demonstrated autonomous intelligence improvement. See [Stage 5 integration and evidence](docs/V9_STAGE5_UNIFIED_INTEGRATION.md), [release validation](docs/RELEASE_VALIDATION.md), and [GitHub delivery](docs/GITHUB_DELIVERY_V9.md).
+
+```sh
+python -m ix_zero.integrated_v9_experiment --trials 1 --check --out .ixzero-stage5-ci.json
+python tools/verify_integrated_v9.py .ixzero-stage5-ci.json
+python tools/audit_integrated_support.py .ixzero-stage5-ci.json --out .ixzero-stage5-support.json
+python tools/verify_stage4_parent.py
+python tools/verify_release.py
+```
+
+## Preserved v8 research findings
 
 | Investigation | Executed authored diagnostic | Limitation |
 |---|---|---|

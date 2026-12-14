@@ -66,4 +66,23 @@ jobs:
       - run: python tools/conditional_campaign.py --check --workers 2
       - run: python tools/reference_campaign.py --check
       - run: python tools/reference_revision_campaign.py --check
+      - run: python -m ix_zero.development_v9 --trials 1 --check --out .ixzero-v9-ci.json
+      - run: python tools/verify_v9_evidence.py .ixzero-v9-ci.json
+      - run: python tools/v9_matched_probe.py --out .ixzero-v9-matched.json
+      - run: python tools/reconstruct_v8.py --verify
+      - run: python -m ix_zero.reflective_experiment --trials 1 --check --out .ixzero-stage1-ci.json
+      - run: python tools/verify_reflective_v9.py .ixzero-stage1-ci.json
+      - run: python -m ix_zero.embodiment_experiment --trials 1 --check --out .ixzero-stage2-ci.json
+      - run: python tools/verify_embodiment_v9.py .ixzero-stage2-ci.json
+      - run: python tools/verify_stage1_parent.py
+      - run: python -m ix_zero.organization_experiment --trials 1 --check --out .ixzero-stage3-ci.json
+      - run: python tools/verify_organization_v9.py .ixzero-stage3-ci.json
+      - run: python tools/verify_stage2_parent.py
+      - run: python -m ix_zero.continual_v9_experiment --trials 1 --check --out .ixzero-stage4-ci.json
+      - run: python tools/verify_continual_v9.py .ixzero-stage4-ci.json
+      - run: python tools/verify_stage3_parent.py
+      - run: python -m ix_zero.integrated_v9_experiment --trials 1 --check --out .ixzero-stage5-ci.json
+      - run: python tools/verify_integrated_v9.py .ixzero-stage5-ci.json
+      - run: python tools/audit_integrated_support.py .ixzero-stage5-ci.json --out .ixzero-stage5-support.json
+      - run: python tools/verify_stage4_parent.py
       - run: python tools/verify_release.py

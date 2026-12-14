@@ -76,3 +76,27 @@ Historical files are retained; evaluation outputs are written to separate paths.
 ## v8 reference-guided acquisition and revision
 
 `v8_reference/` and `v8_reference_revision/` preserve frozen authored protocols, all prospective predictions and negative outcomes. Run `python tools/reference_campaign.py --check` and `python tools/reference_revision_campaign.py --check` to verify exact replay. See [reference learning](../docs/REFERENCE_LEARNING.md). Simulated receipt roots are not independent real-world sources.
+
+## v9.0.0
+
+`v9_baseline/` preserves the original v8 manifest and changed originals. `v9_development/` records the current opt-in finite-domain experiment, verification logs and custody digests of the private twenty-checkpoint research packet. Earlier evidence remains unchanged. See `../docs/COGNITIVE_DEVELOPMENT_V9.md` and `../docs/V9_RESEARCH_SCOPE.md` for conditions and unresolved research.
+
+## v9 internal Stage 1
+
+`v9_stage1/` preserves the full compressed deterministic campaign, raw class ledgers, test logs, verification output and the summary for [reflective reconstruction](../docs/V9_STAGE1_REFLECTIVE_RECONSTRUCTION.md). The intentionally incorrect misdeclared-sensor forecast is retained. These are scoped research measurements, not general intelligence scores.
+
+## v9 internal Stage 2
+
+`v9_stage2/` retains the full compressed final campaign, exploratory preflight evidence (superseded protocols), independent verification and test logs, and Stage 1 parent manifest with original copies of the changed files. See [functional embodiment](../docs/V9_STAGE2_FUNCTIONAL_EMBODIMENT.md) for negative controls and limitations. Run `python tools/verify_embodiment_v9.py results/v9_stage2/campaign.json.gz --replay` to audit and reproduce the final experiment.
+
+## v9 internal Stage 3
+
+`v9_stage3/` retains the final eight-seed campaign, exploratory one- and four-seed records, raw evidence, independent audit, tests, and recoverable Stage 2 manifest. The one-seed preflight used a superseded centralized scoring implementation; the final campaign includes worker-local scoring and coordination accounting. See [cognitive organization](../docs/V9_STAGE3_COGNITIVE_ORGANIZATION.md). Run `python tools/verify_organization_v9.py results/v9_stage3/campaign.json.gz --replay` for the final audit and exact replay.
+
+## v9 internal Stage 4
+
+`v9_stage4/` retains the final eight-seed experiment, its audit, replay and test logs, and recoverable Stage 3 parent manifest. A superseded preliminary campaign is retained separately; the final protocol charges both feature passes when collecting frozen source feedback and preserves valid alternative compressed representations during archive restore. See [continual intellectual development](../docs/V9_STAGE4_CONTINUAL_DEVELOPMENT.md). Run `python tools/verify_continual_v9.py results/v9_stage4/campaign.json.gz --replay` to verify the archived evidence and reproduce the deterministic campaign in the same runtime; compressed representation bytes can vary across zlib builds.
+
+## v9 final Stage 5
+
+`v9_stage5/` contains the final compressed two-seed integrated experiment, exact binary support audit with concrete countermodels, source/candidate and memory provenance, prior and focused test logs, independent verification, and Stage 4 recovery material. `preflight-rejected-source.json.gz` preserves an earlier rejected protocol using a factor-inexpressible training case and strict agreement; it is historical exploratory evidence, not the final replay target. Local CI command outcomes include timed-out replays and retries after producer/consumer ordering errors. See [Stage 5 integration](../docs/V9_STAGE5_UNIFIED_INTEGRATION.md).

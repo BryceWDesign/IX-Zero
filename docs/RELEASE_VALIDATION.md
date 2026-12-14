@@ -1,58 +1,35 @@
-# v8.0.0 development candidate validation
+# v9.0.0 release validation
 
-This is an initial developmental research candidate, not completion of the full v8 research agenda. The exact published v7 manifest and all changed original bytes are preserved under `results/v8_baseline/`. Existing native runtime implementations and historical tests are unchanged. New code and tests are additive; release metadata and CI historical verification routing are updated. Historical checks run against the exact restored v7 inventory; current tests and new evidence checks run against v8.
+The candidate adds an opt-in bounded research layer. The original native source and tests are retained; original modified metadata and documentation are recoverable. The release manifest is regenerated after tests and evidence capture. The existing Ubuntu/Windows Python 3.11/3.13 workflow is retained; new campaign, independent evidence audit and baseline-recovery checks are appended. A locally passing test is not a live GitHub Actions result.
 
-The authored campaign and challenge results are frozen in `results/v8_development/`. Negative outcomes are retained. The acquired probe valuation did not outperform simpler cost-aware controls and is experimental rather than enabled by default.
+Run:
 
-Executed local validation is recorded below. Hosted GitHub Actions are not claimed green before actual execution. No independent AGI evaluation or complete research acceptance is asserted.
+```sh
+python -m unittest discover -s tests -v
+python -m ix_zero.development_v9 --trials 1 --check --out .ixzero-v9-ci.json
+python tools/verify_v9_evidence.py .ixzero-v9-ci.json
+python tools/reconstruct_v8.py --verify
+python tools/verify_release.py
+```
 
-## Executed validation
+See `results/v9_development/` for executed checks, scores and remaining verification limits. Historical v8 release validation is preserved at `results/v9_baseline/originals/docs/RELEASE_VALIDATION.md`. All prior workflow commands are still required in CI. The external GitHub matrix is not certified by local execution. Source-available evaluation license and component addendum remain in force; publication requires rights-holder approval.
 
-Linux x86_64, Python 3.13.5:
+## Internal Stage 1 continuation (same version)
 
-- Full integrated test suite: 466/466 passed in 146.484 seconds (454 existing tests and 12 new tests). An earlier overlapping run during source editing failed the frozen-source fingerprint check; the frozen-tree rerun passed. No test was removed or weakened.
-- All 40 remaining local workflow commands apart from the final byte-manifest verification passed. The historical verification wrapper executed the four original historical verifiers in an exact reconstructed v7 tree. The current development verifier exactly reproduced both newly recorded campaigns.
-- All 761 historical v7 manifest entries recoverable; original archived manifest preserved. The previous 570 ARC solver-task rows, 4,992 authored adaptive predictions, 52 grounding worlds, 23,200 trajectory-arm predictions, 1,856 lexical predictions and continuous evidence were checked by their original verifiers.
-- Current evidence: 960 held-out language/numeric arm predictions, 24 finite acquisition spaces, eight contingent planning fixtures, and 128 challenge predictions; exact deterministic replay passed.
-- Wheel built with no new dependencies; installed outside the checkout; installed CLI constructed an acquisition procedure and reported its developmental status.
-- Python 3.11 grammar parsed all 193 Python source, test and tool files. Actual Python 3.11 runtime and Windows were unavailable; the Python 3.11 installation attempt did not produce an interpreter. Hosted four-cell matrix remains unexecuted for this candidate.
+Stage 1 adds the reflective reconstruction experiment and its separate verifier to CI. See [Stage 1 validation](V9_STAGE1_REFLECTIVE_RECONSTRUCTION.md) and `results/v9_stage1/` for the current 528 prior + 13 new passing local tests (separate runs), deterministic campaign and negative controls. Both new CI commands passed locally; the entire GitHub matrix has not been rerun or certified. Do not publish the internal handoff as the final five-stage release.
 
-The final byte manifest, ZIP inventory and Git staging checks are performed after this documentation is frozen. No claim of green hosted CI is made. Scientific acceptance is separate from engineering checks: independent evidence and autonomous learning-method improvement remain unresolved.
+## Internal Stage 2 continuation (same version)
 
-## Objective-first initiative extension
+Stage 2 adds functional embodiment and developmental inquiry with a separate matrix-based verifier, a byte-replayable eight-seed campaign, and 19 focused tests. The prior 541 tests passed again locally in a separate run. See [Stage 2 validation and limits](V9_STAGE2_FUNCTIONAL_EMBODIMENT.md) and `results/v9_stage2/`. The original v8 and Stage 1 manifests remain recoverable. The hosted GitHub Actions matrix has not been executed; only the new CI commands and specified local checks are claimed here. Do not publish this intermediate handoff as the final five-stage release.
 
-The extension retains the original developmental workspace and evidence verifiers; the CLI uses its additive journal-compatible subclass. Fourteen focused tests cover constraint-preserving alternatives, uncertain starts, clarification, scoped interpretation, fresh monitoring, contradiction withdrawal, denial and checkpoint replay. The frozen 60-world initiative campaign replays exactly, including with a different Python hash seed. The experiment source protocol is preserved under `results/v8_initiative/`. Current local validation is distinct from the historical initial-candidate validation above. Actual hosted Windows/Python 3.11 matrix execution is not claimed.
+## Internal Stage 3 continuation (same version)
 
-## Experience-derived structural inquiry extension
+Stage 3 adds evidence-driven organization, an independent exhaustive assignment verifier, a byte-replayable eight-seed campaign, and 20 focused tests. The prior 560 tests passed again in a separate local run. See [Stage 3 validation and limits](V9_STAGE3_COGNITIVE_ORGANIZATION.md) and `results/v9_stage3/`. The original v8, Stage 1 and Stage 2 manifests remain recoverable. Only the new CI commands and specified local checks are claimed; the hosted matrix is not certified. Do not publish this intermediate handoff as the final five-stage release.
 
-Executed on Linux x86_64, Python 3.13.5:
+## Internal Stage 4 continuation (same version)
 
-- Full integrated suite: 489/489 tests passed in 254.403 seconds, including all 480 prior candidate tests and nine new tests. No historical tests were removed or weakened.
-- All 41 historical workflow commands other than the separately executed unit suite and final manifest verification passed. Both new frozen campaign replay commands passed. The full original v7 manifest was reconstructed and verified.
-- The wheel built and installed outside the checkout. The installed CLI selected eight development measurements against an authorized Python function, passed a fresh fixture audit and predicted 24/24 held-out results correctly.
-- Python 3.11 grammar parsing passed for 203 source, test and tool files. Actual Python 3.11 runtime, Windows and hosted GitHub Actions remain unexecuted.
+Stage 4 adds reversible episodic memory, reference-derived local invalidation, and frozen-probe experience acquisition with a bounded scoring language. The 580 prior tests and 21 new tests passed in separate local runs. See [Stage 4 validation and limits](V9_STAGE4_CONTINUAL_DEVELOPMENT.md) and `results/v9_stage4/`. The original v8 and Stage 1–3 manifests remain recoverable. The prior CI sequence is retained and Stage 4 smoke/audit/recovery commands are appended. Hosted GitHub Actions and Stage 5 unified validation remain unexecuted. Do not publish this intermediate handoff as the final release.
 
-The structural inquiry protocol, comparative outcomes, negative transfer and unresolved families are documented in `TRANSFER_INQUIRY.md`. The acquired production improves learning in these authored comparisons; the portfolio controller is authored. Independent generalization, unrestricted semantic grounding and autonomous development of a research agenda are not established. This is an unpublished research candidate, not scientific completion of the v8 agenda.
+## Final Stage 5 cumulative handoff (9.0.0)
 
-## Conditional development extension
-
-Executed on Linux x86_64, Python 3.13.5:
-
-- Integrated unit suite: 500/500 tests passed in 169.494 seconds, including 11 additional focused tests. Existing unit tests were retained.
-- All 44 other workflow commands before final manifest verification passed, including exact replays of the new frozen campaign and the two preceding transfer campaigns.
-- The exact 761-entry published v7 baseline was reconstructed and its historical evidence verifiers passed.
-- The wheel built without adding runtime dependencies and was installed outside the source tree. The installed development CLI responded to agenda, method and contextual inventory requests. All 11 focused tests also passed against the installed package outside the checkout.
-- Python 3.11 grammar parsing passed for 210 source, test and tool files. Actual Python 3.11 runtime, Windows and hosted GitHub Actions were unavailable.
-
-See `CONDITIONAL_DEVELOPMENT.md` for the frozen comparative findings. Conditional search regressed in aggregate coverage relative to the prior portfolio and remains opt-in. The constructed method-selection rule failed prospective confirmation and is not installed. The new contextual interpreter and bounded contrast investigator extend tested capabilities; unrestricted agency and independent generalization are not demonstrated. Scientific acceptance remains separate from repository integrity and local test execution.
-
-## Reference-guided acquisition and revision extension
-
-Executed on Linux x86_64, Python 3.13.5:
-
-- Integrated unit suite: 512/512 passed in 158.898 seconds, including all 500 previous tests and 12 new reference acquisition/revision tests.
-- All 44 previous non-unit workflow commands other than final manifest verification passed. Both added reference campaign replay commands passed with `PYTHONHASHSEED=31`. The exact published v7 baseline reconstruction and all historical verification commands passed.
-- Wheel built and installed outside the checkout; all 12 new focused tests passed against that installed package. Python 3.11 grammar parsing passed for 218 source, test and tool files. Actual Python 3.11 runtime, Windows and hosted GitHub Actions remain unexecuted.
-- Both authored reference studies and all unfavorable comparisons are retained. The acquired source-format preference failed confirmation. Acquired reference-edit priority reduced prospective counted work while retaining accuracy, but total cost including training remains greater than generic repair on the tested batch.
-
-See [reference learning](REFERENCE_LEARNING.md) for protocols, accounting and limitations. This remains a research candidate; no completion of the unrestricted cognitive research agenda or AGI certification is claimed.
+The final stage connects all four preceding research modules through actual measurement receipts and a union of candidate behaviors. The independent two-seed audit, finite countermodel audit, 601 previous unit tests, and 17 focused integration tests passed locally in separate runs. New one-seed CI campaign and both new audit commands passed locally. The 57 inherited non-unit/non-manifest workflow commands were attempted: 54 ultimately passed, including four evidence verifiers rerun after their producer files were available; three expensive full replays exceeded a 180-second limit. The non-replay transfer integrity check and frozen transfer-confirmation and conditional protocol checks passed, which are not substitutes for full replays. Full command logs and original timeouts are preserved in `results/v9_stage5/local-ci-status.json` and `ci-logs/`. Hosted matrix remains unexecuted. See [Stage 5 findings and limits](V9_STAGE5_UNIFIED_INTEGRATION.md), and [GitHub delivery instructions](GITHUB_DELIVERY_V9.md). The architecture remains opt-in and AGI is not demonstrated.
