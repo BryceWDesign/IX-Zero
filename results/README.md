@@ -100,3 +100,26 @@ Historical files are retained; evaluation outputs are written to separate paths.
 ## v9 final Stage 5
 
 `v9_stage5/` contains the final compressed two-seed integrated experiment, exact binary support audit with concrete countermodels, source/candidate and memory provenance, prior and focused test logs, independent verification, and Stage 4 recovery material. `preflight-rejected-source.json.gz` preserves an earlier rejected protocol using a factor-inexpressible training case and strict agreement; it is historical exploratory evidence, not the final replay target. Local CI command outcomes include timed-out replays and retries after producer/consumer ordering errors. See [Stage 5 integration](../docs/V9_STAGE5_UNIFIED_INTEGRATION.md).
+
+## v10 milestone 1
+
+`v10_baseline/` preserves the exact v9 manifest and changed originals. `v10_m1/` contains the frozen full public grid-composition campaign, exact evidence-first controls, exploratory relational-prefix follow-up, source/target work and scores, independent audit logs, and local regression logs. The earlier smoke protocol is labeled preliminary. All public evaluation results are negative for general learning advantage; the evidence-readout and authored recurrence controls are positive within their bounded contracts. See `docs/V10_MILESTONE1.md`. The experimental neural tensors are locally acquired numerical state, not third-party pretrained weights. Private Dot audit packets are not redistributed here.
+
+
+## Version 10 milestone 2
+
+`v10_m2/campaign.json.gz` is the frozen eight-seed intervention-procedure campaign; `summary.json` contains all scores and work accounting, including false calibration and unannounced drift. `preflight-initial.json.gz` is superseded exploratory schema, `preflight-expanded.json.gz` is the one-seed smoke before final replay. The independent audit, new CI smoke, prior and focused regression logs are retained. `parent/` contains the Milestone 1 manifest and original bytes of changed documentation and workflow files. See [milestone 2](../docs/V10_MILESTONE2.md).
+
+
+## Version 10 milestone 3
+
+`v10_m3/complete.json.gz` and `restricted.json.gz` are the two frozen four-seed paired campaigns, with complete raw traces, exact tool lineage, sham/restored/replay interventions, strong raw decision-tree controls and negative outcomes. `summary-complete.json` and `summary-restricted.json` retain per-arm work and scores. The earlier `preflight-initial.json.gz` uses a superseded protocol before the raw-tree controls and is not a final replay target. Audit/replay and test logs, the original Milestone 2 manifest and changed originals are retained. See [milestone 3](../docs/V10_MILESTONE3.md).
+
+## Version 10 milestone 4
+
+`v10_m4/reciprocal.json.gz` and `neural-selection.json.gz` are the final four-seed reciprocal repair and neural method-selection records; both contain complete prior reacquisition lineage and separate source/validation/target records. `summary-reciprocal.json` and `summary-neural.json` contain costs and outcome aggregates. `preflight-exhaustive-v1.json.gz` is historical one-seed exploratory evidence from an earlier exhaustive target protocol, not the final replay target. Logs and exact Milestone 3 parent inventory with changed originals are included. See [milestone 4](../docs/V10_MILESTONE4.md).
+
+
+## Version 10 milestone 5 (final engineering handoff)
+
+`v10_m5/` contains the final lifecycle and public ARC records, independent audit, regression and installation logs, cost and score summaries, the historical pilot summary, and exact Milestone 4 manifest recovery material. Public Balloons rule tables are reconstructed from documented definitions, not redistributed raw dataset rows. Public ARC was already exposed; no blind evaluation is claimed. See [milestone 5](../docs/V10_MILESTONE5.md).
