@@ -1,3 +1,98 @@
+# IX-Zero v10.0.0 — Cognitive Capability Formation (five-milestone research release)
+
+**Objective: Zero can become the developer of its own intelligence.**
+
+Version 10 is a new research campaign, not an AGI claim. The published v9 distribution is a frozen scientific baseline. Milestone 1 began the cumulative-capability hypothesis with evidence-first readout, executable grid composition, source-validated reusable procedures, and a from-scratch custom/NumPy/PyTorch ranking experiment. The strongest public evaluation results do not establish any developmental advantage; see the full positive and negative evidence in [milestone 1](docs/V10_MILESTONE1.md).
+
+Milestone 2 adds [executable instruments of inquiry](docs/V10_MILESTONE2.md): bounded action/observation trees acquired from actual calibration interventions, independently checked and reused in fresh episodes. The adaptive learner recovered 256/320 native outcomes versus 224/320 for a strong fixed planner in the complete correctly calibrated/ambiguous controls, with more actual target probes. Sparse calibration and changed-world controls expose limitations, including wrong conditional outputs under false references and drift. No causal acquisition of a second tool or general intelligence demonstrated.
+
+Milestone 3 adds [causal cumulative capability formation experiments](docs/V10_MILESTONE3.md). A bounded acquired instrument A enables B, and B enables C, in an authored open task inventory. Removal and sham interventions block the restricted learner; restoration rescues it. Optimized raw decision trees match native accuracy and target probes, and recorded raw evidence rescues later acquisition without online tool reuse. This supports evidence mediation and bounded compositional reuse, not a unique mechanism or general intelligence.
+
+Milestone 4 adds [reciprocal repair and continuity](docs/V10_MILESTONE4.md): an acquired relation B constrains repairs of its earlier dependency A, and freshly validated descendants are rebound. Full repair recovered all 2,080 correctly calibrated changed-profile chain outcomes, but a supplied relation and fresh direct recalibration matched it; false references still caused failures. A locally trained neural method selector failed to beat fixed full search. This is bounded reciprocal development, not general autonomous intelligence.
+
+Milestone 5 adds a single [host-bounded lifecycle](docs/V10_MILESTONE5.md) for acquisition, monitored execution, quarantine, reciprocal repair, and retained-context replay. It exposes the existing evidence-first and grid paths through the same API. Public rule and ARC challenges and strong raw-tree controls constrain the scientific claims. Independent blind task families remain outstanding; no AGI or general full-cost learning advantage is claimed.
+
+- [Final milestone protocol and scientific limits](docs/V10_MILESTONE5.md)
+- [Final raw campaigns, audit and verification](results/v10_m5/)
+- [GitHub delivery instructions](docs/GITHUB_DELIVERY_V10.md)
+- [Milestone 4 protocol, results and limitations](docs/V10_MILESTONE4.md)
+- [Milestone 4 raw campaigns and audit](results/v10_m4/)
+- [Milestone 3 protocol, results and limitations](docs/V10_MILESTONE3.md)
+- [Milestone 3 complete and restricted-source campaigns](results/v10_m3/)
+- [Milestone 2 protocol, results and limitations](docs/V10_MILESTONE2.md)
+- [Milestone 2 raw campaign and audit](results/v10_m2/)
+- [Research objective, falsification tests and staged roadmap](docs/V10_ROADMAP.md)
+- [Milestone 1 protocol, results and limitations](docs/V10_MILESTONE1.md)
+- [Raw campaign and independently verified evidence](results/v10_m1/)
+- [Reconstruct exact v9 baseline](tools/reconstruct_v9.py)
+
+The new modules are opt-in. The inherited runtime and prior experimental programs remain available unchanged. No pretrained models, external inference, autonomous host code rewriting, network propagation or new permissions are introduced. The numerical dependencies are optional and run on CPU in the tested configuration. This is the final cumulative engineering handoff for v10.0.0, not a successful AGI experiment. It has not been pushed to GitHub.
+
+## Run final lifecycle from the repository root
+
+```sh
+python -m unittest discover -s tests -p test_lifecycle_v10.py -v
+python -m ix_zero.lifecycle_v10_experiment --trials 1 --out .ixzero-v10-m5.json.gz
+python tools/verify_lifecycle_v10.py .ixzero-v10-m5.json.gz
+python -m ix_zero.lifecycle_arc_v10 results/v10_m1/campaign.json.gz --limit 64 --out .ixzero-v10-m5-arc.json.gz
+python tools/verify_lifecycle_arc_v10.py results/v10_m1/campaign.json.gz .ixzero-v10-m5-arc.json.gz
+```
+
+The grid path needs the optional NumPy dependency to use the frozen locally trained network; PyTorch is needed for new backend training, not inference from its exported numeric parameters. The lifecycle has explicit host-supplied context, static grants and calibration references. It cannot automatically translate grid macros into binary-slot instruments.
+
+## Run milestone 4 from the repository root
+
+```sh
+python -m unittest discover -s tests -p test_reciprocal_v10.py -v
+python tools/verify_reciprocal_v10.py results/v10_m4/reciprocal.json.gz --replay
+python tools/verify_reciprocal_neural_v10.py results/v10_m4/neural-selection.json.gz --replay
+```
+
+The neural audit requires optional NumPy, and neural replay requires PyTorch. The symbolic audit is standard-library-only.
+
+## Run milestone 3 from the repository root
+
+```sh
+python -m unittest discover -s tests -p test_cumulative_v10.py -v
+python -m ix_zero.cumulative_v10_experiment --trials 4 --out .ixzero-v10-m3-full.json.gz
+python tools/verify_cumulative_v10.py .ixzero-v10-m3-full.json.gz --replay
+python -m ix_zero.cumulative_sparse_v10_experiment --trials 4 --out .ixzero-v10-m3-sparse.json.gz
+python tools/verify_cumulative_v10.py .ixzero-v10-m3-sparse.json.gz --replay
+python tools/verify_milestone2_parent.py
+python tools/verify_release.py
+```
+
+The new symbolic experiments run without optional numerical libraries. The exact Milestone 2 candidate can be recovered with `python tools/verify_milestone2_parent.py --out <new-directory>`. NumPy, PyTorch and the custom neural engine remain unchanged; the broad CCCF hypothesis remains unestablished.
+
+## Run milestone 2 from the repository root
+
+```sh
+python -m unittest discover -s tests -p test_instrument_v10.py -v
+python -m ix_zero.instrument_v10_experiment --trials 8 --out .ixzero-v10-m2.json.gz
+python tools/verify_instrument_v10.py .ixzero-v10-m2.json.gz --replay
+python tools/verify_milestone1_parent.py
+python tools/verify_release.py
+```
+
+The new instrument module runs without optional numerical dependencies. Existing NumPy, custom engine and PyTorch mechanisms remain present and unchanged. The exact earlier candidate is recoverable with `python tools/verify_milestone1_parent.py --out <new-directory>`.
+
+## Run milestone 1 from the repository root
+
+```sh
+python tools/verify_release.py
+python tools/reconstruct_v9.py --verify
+python -m unittest discover -s tests -p test_capability_v10.py -v
+python -m ix_zero.evidence_v10_experiment .ixzero-v10-evidence.json
+python -m ix_zero.capability_v10_experiment --source 120 --evaluation 400 --bridge 20 --out .ixzero-v10-campaign.json.gz
+python tools/verify_capability_v10.py .ixzero-v10-campaign.json.gz --evidence .ixzero-v10-evidence.json
+python -m ix_zero.relational_v10_experiment .ixzero-v10-campaign.json.gz --limit 32 --out .ixzero-v10-relational.json.gz
+python tools/verify_relational_v10.py .ixzero-v10-campaign.json.gz .ixzero-v10-relational.json.gz
+```
+
+For the neural commands install the optional NumPy and CPU PyTorch dependencies; the tested versions are NumPy 2.3.5 and PyTorch 2.10.0+cpu. For an offline audit of the shipped evidence, use the paths under `results/v10_m1/` instead of regenerating the reports. The public ARC archive was already included in v9 and is not an unseen independent benchmark. See the milestone document for controls and accounting.
+
+---
+
 # IX-Zero v9.0.0 — Developmental Cognition Research Release
 
 IX-Zero investigates developmental cognition: acquiring evidence, constructing and revising representations, and testing whether learning methods can improve through experience. Version 9.0.0 adds an **opt-in finite-scope epistemic inquiry layer** to the preserved v8 runtime. It retains competing hypotheses, records explicit evidence-based refutations, separates calibrated observations from duplicated reports, reconstructs representations within a bounded native grammar, and preserves uncertainty during evidence replay and memory retrieval. No external pretrained models or AI inference are required.
